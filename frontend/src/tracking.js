@@ -30,6 +30,23 @@ export const EVENT_TYPES = {
 
 const SESSION_KEY = 'session_id';
 
+// ---------- Consentement ----------
+
+const CONSENT_KEY = 'consent';
+
+/** Choix du visiteur : 'accepted', 'refused', ou null s'il n'a pas encore choisi. */
+export function getConsent() {
+  return localStorage.getItem(CONSENT_KEY);
+}
+
+export function setConsent(accepted) {
+  localStorage.setItem(CONSENT_KEY, accepted ? 'accepted' : 'refused');
+  // Après un refus, l'identifiant de session n'a plus de raison d'exister.
+  if (!accepted) sessionStorage.removeItem(SESSION_KEY);
+}
+
+// ---------- Construction et envoi ----------
+
 /**
  * Identifiant de session : créé à la première visite et gardé dans le
  * sessionStorage (il disparaît à la fermeture de l'onglet).
@@ -60,10 +77,13 @@ function buildEvent(eventType, { userId, productId, quantity, price, orderId }) 
 }
 
 /**
- * Envoie un événement. Une erreur de suivi ne doit JAMAIS bloquer l'achat :
+ * Envoie un événement, seulement si le visiteur a accepté le suivi. Tous les
+ * événements passent par ici : c'est le seul endroit à contrôler.
+ * Une erreur de suivi ne doit JAMAIS bloquer l'achat :
  * on se contente de l'afficher dans la console.
  */
 async function track(eventType, data) {
+  if (getConsent() !== 'accepted') return;
   try {
     await sendEvent(buildEvent(eventType, data), EVENTS_ENDPOINT);
   } catch (error) {
