@@ -1,0 +1,38 @@
+// Mesures DAX (T20). Créer une mesure par bloc : Accueil > Nouvelle mesure.
+// Elles relisent les KPI déjà calculés par analytics/02_kpi.py : rien n'est
+// recalculé autrement, donc le tableau de bord et le rapport donnent les mêmes chiffres.
+// Les taux sont déjà en pourcentage (30.83 = 30,83 %) : ne pas utiliser le format « % ».
+
+// ----- Page Ventes -----
+CA total = CALCULATE(MAX(kpi_global[value]), kpi_global[kpi] = "revenue")
+
+Commandes = CALCULATE(MAX(kpi_global[value]), kpi_global[kpi] = "orders")
+
+Acheteurs = CALCULATE(MAX(kpi_global[value]), kpi_global[kpi] = "buyers")
+
+Panier moyen = CALCULATE(MAX(kpi_global[value]), kpi_global[kpi] = "avg_order_value")
+
+Clients récurrents (%) = CALCULATE(MAX(kpi_global[value]), kpi_global[kpi] = "repeat_buyer_pct")
+
+CA du jour = SUM(kpi_daily[revenue])
+
+CA produit = SUM(kpi_top_products[revenue])
+
+// ----- Page Entonnoir -----
+Sessions = SUM(kpi_funnel[sessions])
+
+Vue vers panier (%) = CALCULATE(MAX(kpi_global[value]), kpi_global[kpi] = "view_to_cart_pct")
+
+Panier vers achat (%) = CALCULATE(MAX(kpi_global[value]), kpi_global[kpi] = "cart_to_purchase_pct")
+
+Conversion par session (%) = CALCULATE(MAX(kpi_global[value]), kpi_global[kpi] = "session_conversion_pct")
+
+// ----- Page Segments -----
+Clients = COUNTROWS(customer_segments)
+
+Part des clients = DIVIDE([Clients], CALCULATE([Clients], ALL(customer_segments)))
+
+CA du segment = SUM(customer_segments[monetary])
+
+// ----- Toutes les pages -----
+Mention données = MAX(info_source[mention])
