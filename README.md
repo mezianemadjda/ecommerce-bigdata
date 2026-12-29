@@ -5,10 +5,30 @@ Team project. Planning: [docs/planning.html](docs/planning.html) (open in a brow
 ## Structure
 
 - `frontend/` — Vite + React app. See [frontend/README.md](frontend/README.md).
-- `docs/` — project planning.
+- `analytics/` — Spark analyses: KPIs, segmentation, recommendations. See [analytics/README.md](analytics/README.md).
+- `docs/` — project planning, [requirements](docs/exigences.md), [scope](docs/cadrage.md), [frontend guide](docs/guide-frontend.md).
+
+The FastAPI backend and the Spark ingestion pipeline are planned but not in this repository yet.
+
+## Team
+
+| Member | Role |
+|---|---|
+| Celine | Group leader: coordination, requirements, dashboard, report |
+| Majda | Frontend and presentation |
+| Tasnime | Backend, database and integration |
+| Yanis | Big Data pipeline and environment |
+| Hiba | Data analysis and machine learning |
 
 ## Contributing
 
 1. `git pull` before starting work.
 2. Create a branch: `git checkout -b feature/<name>`.
 3. Commit, push, open a pull request to `main`.
+
+Rules:
+
+- One branch per topic; no direct push to `main`.
+- Start commit messages with the task number, e.g. `T03 : ajouter les exigences`.
+- Ask one teammate to review the pull request before merging.
+- Never commit raw datasets, `.env` files or passwords.
