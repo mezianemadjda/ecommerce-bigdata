@@ -6,6 +6,7 @@ Team project. Planning: [docs/planning.html](docs/planning.html) (open in a brow
 
 - `frontend/` — Vite + React app. See [frontend/README.md](frontend/README.md).
 - `analytics/` — Spark analyses: KPIs, segmentation, recommendations. See [analytics/README.md](analytics/README.md).
+- `dashboard/` — Power BI files and setup guide. See [dashboard/README.md](dashboard/README.md).
 - `docs/` — project planning, [requirements](docs/exigences.md), [scope](docs/cadrage.md), [frontend guide](docs/guide-frontend.md).
 
 The FastAPI backend and the Spark ingestion pipeline are planned but not in this repository yet.

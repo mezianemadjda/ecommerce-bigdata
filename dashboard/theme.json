@@ -1,0 +1,15 @@
+{
+  "name": "DataShop",
+  "dataColors": ["#4F46E5", "#157F3B", "#B54708", "#C01574", "#0B7285", "#667085"],
+  "background": "#FFFFFF",
+  "foreground": "#1A1D24",
+  "tableAccent": "#4F46E5",
+  "good": "#157F3B",
+  "neutral": "#B54708",
+  "bad": "#C01574",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#1A1D24" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#475467" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#1A1D24" }
+  }
+}
