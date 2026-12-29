@@ -3,3 +3,9 @@ dist/
 .env
 .env.local
 *.log
+
+# données et résultats (jamais dans Git)
+data/
+analytics/outputs/
+analytics/test_events.csv
+__pycache__/

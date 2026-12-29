@@ -5,7 +5,10 @@ Team project. Planning: [docs/planning.html](docs/planning.html) (open in a brow
 ## Structure
 
 - `frontend/` — Vite + React app. See [frontend/README.md](frontend/README.md).
-- `docs/` — project planning.
+- `pipeline/` — Spark pipeline and environment. See [pipeline/README.md](pipeline/README.md).
+- `backend/` — temporary events API (to be replaced).
+- `analytics/` — KPI and ML scripts.
+- `docs/` — planning, event schema, report.
 
 ## Contributing
 

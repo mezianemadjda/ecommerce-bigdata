@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Événement boutique (T05)",
+  "type": "object",
+  "required": ["event_type", "session_id", "product_id", "quantity", "price", "timestamp"],
+  "properties": {
+    "event_type": { "enum": ["view", "add_to_cart", "purchase"] },
+    "user_id": { "type": ["string", "null"], "description": "null = visiteur non connecté" },
+    "session_id": { "type": "string", "minLength": 1 },
+    "product_id": { "type": "string", "minLength": 1 },
+    "quantity": { "type": "integer", "minimum": 1 },
+    "price": { "type": "number", "exclusiveMinimum": 0, "description": "prix unitaire" },
+    "order_id": { "type": ["string", "null"], "description": "obligatoire pour purchase" },
+    "timestamp": { "type": "string", "format": "date-time", "description": "ISO 8601 en UTC" }
+  },
+  "if": { "properties": { "event_type": { "const": "purchase" } } },
+  "then": { "required": ["order_id"], "properties": { "order_id": { "type": "string", "minLength": 1 } } },
+  "additionalProperties": false
+}
