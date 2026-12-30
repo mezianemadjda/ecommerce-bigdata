@@ -1,0 +1,4 @@
+-r ../../backend/requirements.txt
+-r ../../pipeline/requirements.txt
+-r ../../analytics/requirements.txt
+playwright

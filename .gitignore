@@ -9,3 +9,4 @@ data/
 analytics/outputs/
 analytics/test_events.csv
 __pycache__/
+tests/e2e/resultat.png
