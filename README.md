@@ -6,12 +6,11 @@ Team project. Planning: [docs/planning.html](docs/planning.html) (open in a brow
 
 - `frontend/` — Vite + React app. See [frontend/README.md](frontend/README.md).
 - `pipeline/` — Spark pipeline and Docker environment. See [pipeline/README.md](pipeline/README.md).
-- `backend/` — temporary events API, to be replaced by the FastAPI backend.
+- `backend/` — FastAPI + PostgreSQL API. See [backend/README.md](backend/README.md) and [docs/api](docs/api/README.md).
+- `tests/e2e/` — end-to-end demo scenario.
 - `analytics/` — Spark analyses: KPIs, segmentation, recommendations. See [analytics/README.md](analytics/README.md).
 - `dashboard/` — Power BI files and setup guide. See [dashboard/README.md](dashboard/README.md).
 - `docs/` — project planning, [requirements](docs/exigences.md), [scope](docs/cadrage.md), [frontend guide](docs/guide-frontend.md), [event schema](docs/schemas/EVENTS.md), report.
-
-The full FastAPI backend (authentication, catalogue, orders) is planned but not in this repository yet.
 
 ## Team
 

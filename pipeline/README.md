@@ -27,7 +27,6 @@ La boutique se lit à part avec `/work/data/lake/events/source=app`.
 ## Événements de la boutique
 
 - Avec l'API : mettre `VITE_API_MODE=http` dans `frontend/.env`, ou envoyer des `POST /events`.
-  Attention : l'API provisoire n'a pas de catalogue, la boutique ne s'affiche pas dans ce mode.
 - En mode mock : dans la console du navigateur (F12), ce code télécharge le fichier,
   à placer ensuite dans `data/incoming/` :
 
