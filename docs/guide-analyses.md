@@ -1,7 +1,15 @@
 # Comprendre et présenter la partie analyses et machine learning (Hiba)
 
-État au 29 décembre 2026 : le code est dans `analytics/`. Il a été testé **sur des données
-inventées seulement**. Il n'a pas encore tourné sur les données du pipeline.
+État au 30 décembre 2026 : le code est dans `analytics/` et a tourné **sur les données réelles**
+(jeu Kaggle d'octobre 2019, échantillon de 5 % des utilisateurs).
+
+**Chiffres à retenir**
+
+- 2 128 565 événements, 151 084 utilisateurs, 94 663 produits.
+- 32 067 commandes, 17 649 acheteurs ; panier moyen 365,45 (devise à confirmer).
+- Vue vers panier : 6,28 %. Panier vers achat : 51,75 %. Clients récurrents : 32,32 %.
+- 3 segments (silhouette 0,54) : 2 700, 3 667 et 11 282 clients.
+- ALS : rappel@10 de 6,1 %, contre 5,7 % pour la popularité.
 
 ## 1. En une phrase
 
@@ -79,8 +87,12 @@ code peut tourner sur plusieurs.
 **Les recommandations s'affichent-elles sur le site ?** Pas encore. Il faut l'API, et les
 identifiants du site (p1 à p20) ne correspondent pas à ceux du jeu Kaggle.
 
-**Vos résultats sont-ils bons ?** À remplir après le passage sur les vraies données.
-Les scores obtenus sur les données inventées ne veulent rien dire.
+**Vos résultats sont-ils bons ?** ALS fait un peu mieux que la popularité (rappel 6,1 % contre
+5,7 %). Le gain est modeste : la moitié des utilisateurs ont au plus 4 événements, pour près de
+95 000 produits.
+
+**C'est quoi le score de silhouette ?** Il mesure si les groupes sont bien séparés, de -1 à 1.
+Avec 0,54, nos 3 groupes sont assez distincts.
 
 ## 6. Limites
 
