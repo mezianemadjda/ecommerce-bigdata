@@ -10,6 +10,10 @@ from common import OUT
 
 r = json.loads((OUT / "results.json").read_text())
 e, k, s, a = r["eda"], r["kpi"], r["rfm"], r["als"]
+# Chiffres du pipeline (échantillonnage et nettoyage), s'ils sont disponibles
+STATS = OUT.parent.parent / "data" / "stats"
+etl, sample = (json.loads((STATS / f).read_text()) if (STATS / f).exists() else None
+               for f in ("etl.json", "sample.json"))
 TEST = "--test" in sys.argv
 
 
@@ -45,9 +49,18 @@ if TEST:
     run.bold, run.font.color.rgb = True, RGBColor(0xC0, 0, 0)
 
 H("1. Analyse exploratoire", 2)
-P(f"Les données couvrent la période du {str(e['start'])[:10]} au {str(e['end'])[:10]}. Sur {n(e['rows_raw'])} "
-  f"événements lus, {n(e['rows_clean'])} sont conservés après nettoyage (doublons, prix nuls ou négatifs, "
-  f"champs essentiels manquants). Ils concernent {n(e['users'])} utilisateurs, {n(e['products'])} produits "
+intro = ""
+if sample and not TEST:
+    intro = (f"Les données proviennent du jeu public Kaggle. Un échantillon de {sample['pourcentage_utilisateurs']} % "
+             "des utilisateurs a été tiré. ")
+if etl and not TEST:
+    cleaning = (f"Le pipeline a lu {n(etl['lignes_lues'])} événements, rejeté {n(sum(etl['rejets'].values()))} "
+                f"lignes invalides et retiré {n(etl['doublons_retires'])} doublons : "
+                f"{n(e['rows_clean'])} événements sont analysés. ")
+else:
+    cleaning = f"Sur {n(e['rows_raw'])} événements lus, {n(e['rows_clean'])} sont conservés après nettoyage. "
+P(f"{intro}La période couverte va du {str(e['start'])[:10]} au {str(e['end'])[:10]}. {cleaning}"
+  f"Ces événements concernent {n(e['users'])} utilisateurs, {n(e['products'])} produits "
   f"et {n(e['sessions'])} sessions. La moitié des utilisateurs génèrent au plus "
   f"{n(e['events_per_user_quantiles'][0])} événements ; le prix médian d'un produit est de {n(e['price_quantiles'][1], 2)}.")
 table(["Colonne", "Valeurs manquantes (%)"], [(c, n(v, 2)) for c, v in e["nulls_pct"].items()])
@@ -56,7 +69,7 @@ figure("fig_daily.png", "Figure 2 : activité quotidienne")
 figure("fig_categories.png", "Figure 3 : catégories les plus actives")
 
 H("2. Indicateurs clés et entonnoir de conversion", 2)
-P("Une commande correspond à un identifiant de commande ou, à défaut, à une session contenant un achat.")
+P("Une commande correspond à un identifiant de commande ou, à défaut, à une session contenant un achat. La devise des montants reste à confirmer.")
 table(["Indicateur", "Valeur"], [
     ("Chiffre d'affaires", n(k["revenue"], 2)), ("Commandes", n(k["orders"])), ("Acheteurs", n(k["buyers"])),
     ("Panier moyen", n(k["avg_order_value"], 2)), ("Conversion par session", n(k["session_conversion_pct"], 2) + " %"),
@@ -91,8 +104,8 @@ table([f"Métrique sur le test (K = {a['k']})", "ALS", "Popularité (référence
       [(lab, n(t[m], 4), n(b[m], 4)) for lab, m in
        (("Precision@K", "precision"), ("Recall@K", "recall"), ("Taux de succès", "hit_rate"))])
 if t["recall"] > b["recall"]:
-    P(f"Sur {n(t['users'])} utilisateurs de test, ALS obtient un meilleur rappel que la recommandation des "
-      "produits les plus populaires : la personnalisation apporte un gain.")
+    P(f"Sur {n(t['users'])} utilisateurs de test, ALS obtient un rappel supérieur à celui des produits les plus "
+      f"populaires ({n(100 * t['recall'], 1)} % contre {n(100 * b['recall'], 1)} %).")
 else:
     P(f"Sur {n(t['users'])} utilisateurs de test, ALS ne dépasse pas la recommandation des produits les plus "
       "populaires en rappel. Les données par utilisateur sont probablement trop rares pour ce réglage.")
