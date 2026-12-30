@@ -36,10 +36,15 @@ services:
     build: ./backend
     environment:
       DATA_DIR: /data
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/ecommerce
+      JWT_SECRET: ${JWT_SECRET:-}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
       - ./data:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   pgdata:
